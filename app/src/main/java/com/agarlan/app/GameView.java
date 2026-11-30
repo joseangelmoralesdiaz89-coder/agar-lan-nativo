@@ -185,7 +185,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
                     c = h.lockCanvas();
                     if (c != null) {
                         float dt = Math.min(0.1f, (t0 - last) / 1e9f); last = t0;
-                        synchronized (lock) { sw = c.getWidth(); sh = c.getHeight(); update(dt); draw(c); }
+                        synchronized (lock) { sw = c.getWidth(); sh = c.getHeight(); update(dt); renderFrame(c); }
                     }
                 } catch (Exception ex) { }
                 finally { if (c != null) { try { h.unlockCanvasAndPost(c); } catch (Exception ex) { } } }
