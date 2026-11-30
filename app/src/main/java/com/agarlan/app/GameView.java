@@ -274,7 +274,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
         p.setStyle(Paint.Style.FILL); p.setColor(0x1FFFFFFF); c.drawCircle(x, y, r * .7f, p);
     }
 
-    private void draw(Canvas c) {
+    private void renderFrame(Canvas c) {
         c.drawColor(0xFF0B1020);
         float z = camZ <= 0 ? 0.5f : camZ;
         c.save(); c.translate(sw / 2f, sh / 2f); c.scale(z, z); c.translate(-camX, -camY);
